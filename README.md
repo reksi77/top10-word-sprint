@@ -13,9 +13,12 @@ are identified exactly by their first-six/last-six letter packs and
 13+-letter words by a sampled-pack hash plus a full byte comparison, so
 hash collisions can never merge distinct words. Long words are scanned
 four bytes at a time with a SWAR whitespace test, and selection extracts
-strings only for words that can reach the top ten. On synthetic mimics of
-the hidden tests it runs roughly 3–4× faster than a split-and-Map
-reference.
+strings only for words that can reach the top ten. `main.ts` is a
+one-line shim importing `main.mjs`: Node's type-stripping of a large
+`.ts` file costs measurable CPU on every cold run, an `.mjs` file skips
+it. On synthetic mimics of the hidden tests it runs about 2× faster
+(cold process, net of a do-nothing entry) to 4× faster (warm) than a
+split-and-Map reference.
 
 ## Run it
 
