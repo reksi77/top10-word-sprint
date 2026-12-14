@@ -173,10 +173,14 @@ function consider(c, w) {
   if (best.length > 10) best.length = 10;
 }
 
-// The 10th-highest count is the bar; below it nothing can enter.
+// The 10th-highest count is the bar; below it nothing can enter. The same
+// pass over the direct counters records which packs occurred at all, so
+// the candidate pass below touches only those instead of all 27483 slots.
 const topCounts = [];
+const directUsed = [];
 for (let p = 1; p < 27483; p++) {
   const c = direct[p];
+  if (c !== 0) directUsed.push(p);
   if (c !== 0 && (topCounts.length < 10 || c > topCounts[9])) {
     let j = topCounts.length;
     while (j > 0 && topCounts[j - 1] < c) j--;
@@ -195,7 +199,8 @@ for (let i = 0; i < usedCount; i++) {
 }
 const threshold = topCounts.length === 10 ? topCounts[9] : 0;
 
-for (let p = 1; p < 27483; p++) {
+for (let di = 0; di < directUsed.length; di++) {
+  const p = directUsed[di];
   const c = direct[p];
   if (c > threshold) {
     consider(c, packWord(p));
